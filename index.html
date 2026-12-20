@@ -304,7 +304,7 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="util"><div class="wrap">
-  <div class="live"><span class="dot" id="utilDot"></span><span id="utilStatus">Open Mon–Fri, 8 AM–5 PM</span></div>
+  <div class="live"><span class="dot on" id="utilDot"></span><span id="utilStatus">Open Monday – Friday, 8 AM – 5 PM</span></div>
   <div><span class="hide-s">1310 E Chicago Ave #12, East Chicago, IN &nbsp;·&nbsp; </span><a href="tel:+12196782877">(219) 678-2877</a></div>
 </div></div>
 
@@ -333,7 +333,7 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
       </div>
     </div>
     <div class="bar fade">
-      <div><span class="k">Store status</span><b><span class="dot" id="heroDot"></span><span id="heroStatus">Mon–Fri · 8–5</span></b><small id="heroSub">Central Time</small></div>
+      <div><span class="k">Store hours</span><b><span class="dot on" id="heroDot"></span><span id="heroStatus">Open Mon – Fri</span></b><small id="heroSub">8 AM – 5 PM</small></div>
       <div><span class="k">Google rating</span><b>4.6 <span class="stars" aria-label="out of 5 stars">★★★★★</span></b><small>23 customer reviews</small></div>
       <a href="tel:+12196782877"><span class="k">Call the counter</span><b>(219) 678-2877</b><small>Tap to call</small></a>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=1310+E+Chicago+Ave+%2312+East+Chicago+IN+46312" target="_blank" rel="noopener"><span class="k">Visit</span><b>1310 E Chicago Ave</b><small>East Chicago, IN 46312</small></a>
@@ -455,7 +455,7 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
   requestAnimationFrame(function(){requestAnimationFrame(function(){doc.classList.add('loaded')})});
   document.getElementById('yr').textContent=new Date().getFullYear();
 
-  /* Live open/closed status (Central Time) */
+  /* Find today (Central Time) to highlight it in the hours table */
   var open=[1,2,3,4,5],names=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],d=-1,isOpen=false,title='',sub='';
   try{
     var o={};new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',weekday:'short',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){o[x.type]=x.value});
@@ -465,10 +465,6 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
     else if(wk&&m<480){title='Closed';sub='Opens today at 8 AM'}
     else{for(var i=1;i<=7;i++){var n=(d+i)%7;if(open.indexOf(n)>-1){title='Closed';sub='Opens '+(i===1?'tomorrow':names[n])+' at 8 AM';break}}}
   }catch(e){}
-  if(title){var c=isOpen?'dot on':'dot off';
-    document.getElementById('heroStatus').textContent=title;document.getElementById('heroSub').textContent=sub;
-    document.getElementById('heroDot').className=c;document.getElementById('utilDot').className=c;
-    document.getElementById('utilStatus').textContent=title+' · '+sub}
   var r=document.querySelector('.hrs tr[data-d="'+d+'"]');if(r)r.className='today';
 
   /* Split statement into words */
