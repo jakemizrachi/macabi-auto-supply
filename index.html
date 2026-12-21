@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Macabi Auto Supply | Wholesale Auto Parts in East Chicago, IN</title>
 <meta name="claude:search" content="Website for Macabi Auto Supply, a locally owned wholesale auto parts supplier in East Chicago, Indiana, for repair shops and mechanics. Visitors browse part categories, see hours, learn about shop accounts and local delivery, read FAQs, and tap to call or get directions. Dark editorial look in black, red and cream with a spinning brake-rotor hero, scrolling marquee and oversized type.">
-<meta name="description" content="Wholesale auto parts supplier in East Chicago, Indiana, serving repair shops and mechanics for over 30 years. Brakes, filters, batteries, suspension and more, with local delivery and shop accounts. Call (219) 678-2877.">
+<meta name="description" content="Wholesale auto parts supplier in East Chicago, Indiana, serving repair shops and mechanics for over 30 years. Brakes, filters, batteries, suspension and more, with local delivery and shop accounts. Call (773) 251-1111.">
 <meta name="theme-color" content="#0a0a0b">
 <meta property="og:title" content="Macabi Auto Supply | Wholesale Auto Parts, East Chicago, IN">
 <meta property="og:description" content="Wholesale auto parts for repair shops and mechanics, with local delivery. Locally owned for over 30 years.">
@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Macabi Auto Supply","telephone":"+1-219-678-2877",
+{"@context":"https://schema.org","@type":"AutoPartsStore","name":"Macabi Auto Supply","telephone":"+1-773-251-1111",
 "address":{"@type":"PostalAddress","streetAddress":"1310 E Chicago Ave #12","addressLocality":"East Chicago","addressRegion":"IN","postalCode":"46312","addressCountry":"US"},
 "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday"],"opens":"07:00","closes":"17:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"07:00","closes":"15:00"}]}
 </script>
@@ -67,7 +67,8 @@ section{padding:clamp(88px,12vw,160px) 0}
 /* Header */
 .util{position:relative;z-index:51;background:#000;color:var(--mute);font-size:.8rem}
 .util .wrap{display:flex;justify-content:space-between;align-items:center;height:36px;gap:16px}
-.util a{text-decoration:none;color:var(--fg)}
+.util a{text-decoration:none;color:var(--fg);white-space:nowrap}
+.show-s{display:none}
 .live{display:flex;align-items:center;gap:8px}
 .dot{width:8px;height:8px;border-radius:50%;background:#777;flex:none;position:relative}
 .dot.on{background:var(--ok)}.dot.on::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid var(--ok);animation:ping 2s infinite}
@@ -272,6 +273,7 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
 }
 @media (max-width:820px){
   .util .hide-s{display:none}
+  .util .show-s{display:inline}
   .hero-row,.parts-head,.proc,.story,.faq,.vgrid{grid-template-columns:1fr}
   .hero-row{gap:28px;margin:30px 0 40px}
   .rotor{right:-38vw;top:30%;width:120vw;opacity:.75}
@@ -304,8 +306,8 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
 <a class="skip" href="#main">Skip to content</a>
 
 <div class="util"><div class="wrap">
-  <div class="live"><span class="dot on" id="utilDot"></span><span id="utilStatus">Open Mon – Fri 7 AM – 5 PM · Sat 7 AM – 3 PM</span></div>
-  <div><span class="hide-s">1310 E Chicago Ave #12, East Chicago, IN &nbsp;·&nbsp; </span><a href="tel:+12196782877">(219) 678-2877</a></div>
+  <div class="live"><span class="dot on" id="utilDot"></span><span id="utilStatus"><span class="hide-s">Open Mon – Fri 7 AM – 5 PM · Sat 7 AM – 3 PM</span><span class="show-s">Open Mon – Sat from 7 AM</span></span></div>
+  <div><span class="hide-s">1310 E Chicago Ave #12, East Chicago, IN &nbsp;·&nbsp; </span><a href="tel:+17732511111">(773) 251-1111</a><span class="hide-s"> &nbsp;·&nbsp; <a href="tel:+12196782877">(219) 678-2877</a></span></div>
 </div></div>
 
 <header id="hdr"><div class="wrap">
@@ -315,7 +317,7 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
   </a>
   <nav aria-label="Main">
     <a href="#parts">Parts</a><a href="#how">How it works</a><a href="#pros">Accounts</a><a href="#faq">FAQ</a><a href="#visit">Visit</a>
-    <a class="btn sm mag" href="tel:+12196782877"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="t">(219) 678-2877</span></span></a>
+    <a class="btn sm mag" href="tel:+17732511111"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="t">(773) 251-1111</span></span></a>
   </nav>
 </div></header>
 
@@ -328,14 +330,14 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
     <div class="hero-row">
       <p class="lead fade">Wholesale parts for repair shops and mechanics, matched to the job by people who know what fits, with local delivery to your shop. Trusted by East Chicago’s trade for more than 30 years.</p>
       <div class="cta fade">
-        <a class="btn mag" href="tel:+12196782877"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call to place an order</span></a>
+        <a class="btn mag" href="tel:+17732511111"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call to place an order</span></a>
         <a class="btn ghost mag" href="#pros"><span>Open a shop account</span></a>
       </div>
     </div>
     <div class="bar fade">
       <div><span class="k">Store hours</span><b><span class="dot on" id="heroDot"></span><span id="heroStatus">Open Mon – Sat</span></b><small id="heroSub">Mon – Fri 7–5 · Sat 7–3</small></div>
       <div><span class="k">Google rating</span><b>4.6 <span class="stars" aria-label="out of 5 stars">★★★★★</span></b><small>23 customer reviews</small></div>
-      <a href="tel:+12196782877"><span class="k">Call to order</span><b>(219) 678-2877</b><small>Tap to call</small></a>
+      <a href="tel:+17732511111"><span class="k">Call to order</span><b>(773) 251-1111</b><small>2nd line: (219) 678-2877</small></a>
       <a href="https://www.google.com/maps/search/?api=1&amp;query=1310+E+Chicago+Ave+%2312+East+Chicago+IN+46312" target="_blank" rel="noopener"><span class="k">Visit</span><b>1310 E Chicago Ave</b><small>East Chicago, IN 46312</small></a>
     </div>
   </div>
@@ -358,10 +360,10 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
     <div><div class="tag rv">What we carry</div><h2 class="rv">The parts <em>place</em></h2></div>
     <p class="rv">Maintenance and repair parts for domestic and import vehicles, supplied wholesale to shops. Tap any category to call and check fitment and stock.</p>
   </div>
-  <ul class="plist"><li><a class="pr" href="tel:+12196782877"><span class="n">01</span><h3>Brakes</h3><p>Pads, rotors, calipers and hardware.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6.5" r=".6"/><circle cx="17.2" cy="10.3" r=".6"/><circle cx="15.2" cy="16.4" r=".6"/><circle cx="8.8" cy="16.4" r=".6"/><circle cx="6.8" cy="10.3" r=".6"/></svg></span></a></li><li><a class="pr" href="tel:+12196782877"><span class="n">02</span><h3>Oil &amp; Filters</h3><p>Motor oil plus oil, air, cabin and fuel filters.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span></a></li><li><a class="pr" href="tel:+12196782877"><span class="n">03</span><h3>Batteries &amp; Electrical</h3><p>Batteries, alternators, starters and bulbs.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M6.5 7V4.5h3V7M14.5 7V4.5h3V7M7 13.5h3.5M8.75 11.75v3.5M14 13.5h3"/></svg></span></a></li><li><a class="pr" href="tel:+12196782877"><span class="n">04</span><h3>Suspension &amp; Steering</h3><p>Shocks, struts, control arms and tie rods.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 5.5l8 2-8 2 8 2-8 2 8 2-8 2"/></svg></span></a></li><li><a class="pr" href="tel:+12196782877"><span class="n">05</span><h3>Fluids &amp; Accessories</h3><p>Coolant, wipers, floor mats and tools.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 3h5l2 3h3v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z"/><path d="M6 12h12M10 3v3"/></svg></span></a></li></ul>
+  <ul class="plist"><li><a class="pr" href="tel:+17732511111"><span class="n">01</span><h3>Brakes</h3><p>Pads, rotors, calipers and hardware.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="6.5" r=".6"/><circle cx="17.2" cy="10.3" r=".6"/><circle cx="15.2" cy="16.4" r=".6"/><circle cx="8.8" cy="16.4" r=".6"/><circle cx="6.8" cy="10.3" r=".6"/></svg></span></a></li><li><a class="pr" href="tel:+17732511111"><span class="n">02</span><h3>Oil &amp; Filters</h3><p>Motor oil plus oil, air, cabin and fuel filters.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/><path d="M9.5 14.5a2.5 2.5 0 0 0 2.5 2.5"/></svg></span></a></li><li><a class="pr" href="tel:+17732511111"><span class="n">03</span><h3>Batteries &amp; Electrical</h3><p>Batteries, alternators, starters and bulbs.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M6.5 7V4.5h3V7M14.5 7V4.5h3V7M7 13.5h3.5M8.75 11.75v3.5M14 13.5h3"/></svg></span></a></li><li><a class="pr" href="tel:+17732511111"><span class="n">04</span><h3>Suspension &amp; Steering</h3><p>Shocks, struts, control arms and tie rods.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 5.5l8 2-8 2 8 2-8 2 8 2-8 2"/></svg></span></a></li><li><a class="pr" href="tel:+17732511111"><span class="n">05</span><h3>Fluids &amp; Accessories</h3><p>Coolant, wipers, floor mats and tools.</p><span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><span class="sr"> Call to check stock.</span><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 3h5l2 3h3v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6z"/><path d="M6 12h12M10 3v3"/></svg></span></a></li></ul>
   <div class="parts-foot rv">
     <p><strong>Don’t see it listed?</strong> Tell us what the job needs and we’ll help track down the part.</p>
-    <a class="btn mag" href="tel:+12196782877"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (219) 678-2877</span></a>
+    <a class="btn mag" href="tel:+17732511111"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call (773) 251-1111</span></a>
   </div>
 </div></section>
 
@@ -396,7 +398,7 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
     <h3>Open a shop account</h3>
     <p>We supply independent repair shops and working mechanics across the area.</p>
     <ul><li>Shop accounts with wholesale pricing</li><li>Local delivery to your shop</li><li>Knowledgeable help on fitment</li><li>A local number you can call directly</li></ul>
-    <a class="btn mag" href="tel:+12196782877"><span>Call to open an account</span></a>
+    <a class="btn mag" href="tel:+17732511111"><span>Call to open an account</span></a>
   </div>
 </div></section>
 
@@ -404,7 +406,7 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
   <div class="intro"><div class="tag rv">Good to know</div><h2 class="rv">Common <em>questions</em></h2><p class="rv">Quick answers for shops. Anything else, just give us a call.</p></div>
   <div class="rv">
     <details><summary>Do you sell to the public?<span class="pm" aria-hidden="true"></span></summary><p>No. Macabi Auto Supply is a wholesale supplier for repair shops, mechanics and other trade customers.</p></details>
-    <details><summary>How do I open a shop account?<span class="pm" aria-hidden="true"></span></summary><p>Call (219) 678-2877 and we’ll get your shop set up.</p></details>
+    <details><summary>How do I open a shop account?<span class="pm" aria-hidden="true"></span></summary><p>Call (773) 251-1111 and we’ll get your shop set up.</p></details>
     <details><summary>Do you deliver?<span class="pm" aria-hidden="true"></span></summary><p>Yes. We deliver parts to shops in the local area. Call to place an order and arrange delivery.</p></details>
     <details><summary>What do I need to order a part?<span class="pm" aria-hidden="true"></span></summary><p>Your vehicle’s year, make and model, and the part you need. Engine size and VIN help us match it exactly.</p></details>
     <details><summary>Is parking available?<span class="pm" aria-hidden="true"></span></summary><p>Yes, including wheelchair-accessible parking. Spaces can fill up at peak times.</p></details>
@@ -414,8 +416,8 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
 
 <section class="visit" id="visit"><div class="wrap">
   <div class="tag rv">Order or visit</div>
-  <div class="rv"><a class="callbig" href="tel:+12196782877" aria-label="Call (219) 678-2877">(219) 678‑2877</a></div>
-  <p class="hint rv">Call in your order, or stop by for pickup on East Chicago Avenue.</p>
+  <div class="rv"><a class="callbig" href="tel:+17732511111" aria-label="Call (773) 251-1111">(773) 251‑1111</a></div>
+  <p class="hint rv">Second line: <a class="alink" href="tel:+12196782877">(219) 678-2877</a>. Call in your order, or stop by for pickup on East Chicago Avenue.</p>
   <div class="vgrid">
     <a class="map rv" href="https://www.google.com/maps/search/?api=1&amp;query=1310+E+Chicago+Ave+%2312+East+Chicago+IN+46312" target="_blank" rel="noopener" aria-label="Open 1310 E Chicago Ave #12, East Chicago, IN in Google Maps"><svg class="streets" viewBox="0 0 800 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="800" height="460" fill="#16161a"/><g fill="#1d1d22"><rect x="20" y="20" width="160" height="150" rx="4"/><rect x="200" y="20" width="180" height="150" rx="4"/><rect x="400" y="20" width="120" height="150" rx="4"/><rect x="540" y="20" width="240" height="150" rx="4"/><rect x="20" y="240" width="160" height="200" rx="4"/><rect x="200" y="240" width="180" height="200" rx="4"/><rect x="400" y="240" width="120" height="200" rx="4"/><rect x="540" y="240" width="240" height="200" rx="4"/></g><g fill="#1f3326" opacity=".8"><rect x="560" y="260" width="200" height="160" rx="6"/></g><g stroke="#2a2a31" stroke-width="10" fill="none"><path d="M190 0V460M390 0V460M530 0V460M0 180H800M0 400H800"/></g><g stroke="#3a3a42" stroke-width="22" fill="none" stroke-linecap="round"><path d="M-20 214H820"/></g><path d="M-20 214H820" stroke="#d4a85a" stroke-width="1.5" stroke-dasharray="14 12" opacity=".5"/><text x="560" y="206" fill="#a3a7af" font-family="Inter,sans-serif" font-size="13" letter-spacing="2">E CHICAGO AVE</text><text x="400" y="100" fill="#6b6e75" font-family="Inter,sans-serif" font-size="11" letter-spacing="2" transform="rotate(-90 400 100)"></text></svg><div class="pin"><i></i></div><div class="card"><b>Macabi Auto Supply</b><span>1310 E Chicago Ave #12</span></div><span class="open">Open in Google Maps →</span></a>
     <div class="vcol">
@@ -435,14 +437,14 @@ footer ul a{text-decoration:none;color:#d6d8dc}footer ul a:hover{color:#fff}
       <p>Locally owned wholesale auto parts for repair shops and mechanics. Serving East Chicago for more than 30 years.</p></div>
     <div><h5>Visit</h5><ul><li>1310 E Chicago Ave #12</li><li>East Chicago, IN 46312</li><li><a href="https://www.google.com/maps/search/?api=1&amp;query=1310+E+Chicago+Ave+%2312+East+Chicago+IN+46312" target="_blank" rel="noopener">Directions →</a></li></ul></div>
     <div><h5>Hours</h5><ul><li>Mon–Fri: 7 AM – 5 PM</li><li>Sat: 7 AM – 3 PM</li><li>Sun: Closed</li></ul></div>
-    <div><h5>Explore</h5><ul><li><a href="tel:+12196782877">(219) 678-2877</a></li><li><a href="#parts">Parts</a></li><li><a href="#pros">Shop accounts</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+    <div><h5>Explore</h5><ul><li><a href="tel:+17732511111">(773) 251-1111</a></li><li><a href="tel:+12196782877">(219) 678-2877</a></li><li><a href="#parts">Parts</a></li><li><a href="#pros">Shop accounts</a></li><li><a href="#how">How it works</a></li><li><a href="#faq">FAQ</a></li></ul></div>
   </div>
   <div class="wordmark" aria-hidden="true">MACABI</div>
   <div class="legal"><span>© <span id="yr">2026</span> Macabi Auto Supply. All rights reserved.</span><span>East Chicago, Indiana</span></div>
 </div></footer>
 
 <div class="mbar">
-  <a class="btn" href="tel:+12196782877"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call now</span></a>
+  <a class="btn" href="tel:+17732511111"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>Call now</span></a>
   <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=1310+E+Chicago+Ave+%2312+East+Chicago+IN+46312" target="_blank" rel="noopener"><span>Directions</span></a>
 </div>
 <div class="pv" id="pv" aria-hidden="true"><div class="pvi" id="pvi"></div></div>
