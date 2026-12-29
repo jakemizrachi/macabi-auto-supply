@@ -285,10 +285,12 @@ def chunks(line):
         if m and (len(g) == 1 or len(m[-1]) == 1) and sum(len(ws[k])+1 for k in m[-1]+g) <= 22 and tm[g[0]][0]-tm[m[-1][-1]][1] < .45: m[-1] = m[-1]+g
         else: m.append(list(g))
     return [dict(words=[ws[k] for k in g], t=[tm[k] for k in g]) for g in m]
-def caption(c, caps, t, y=1500):
-    for t0, line, ch, yy in caps:
+def caption(c, caps, t, y=1500, cuts=None):
+    '''cuts: shot changes; a finished line does not linger into the next shot, and a new line replaces the old one'''
+    for t0, line, ch, yy in (caps if cuts is None else reversed(caps)):
         for i, k in enumerate(ch):
             a = t0+k['t'][0][0]-.06; b = t0+(ch[i+1]['t'][0][0]-.06 if i+1 < len(ch) else min(line.dur, k['t'][-1][1])+.28)
+            if cuts is not None and i+1 == len(ch): q = t0+k['t'][-1][1]-.12; b = min([b]+[x for x in cuts if q <= x < b])
             if a <= t < b: _cap(c, k, t-t0, yy or y, min(1, (t-a)/.09)); return
 def _cap(c, k, u, y, pop):
     sz = 66; f = font(sz); R = rows_of(k['words']); act = 0
@@ -350,7 +352,7 @@ class Episode:
                 c.drawRRect(rr, P((255,255,255), 1, 10)); c.drawRRect(rr, P((10,10,14), 1, 3)); c.restore()
         for a, b, fn in s.over:
             if a <= t < b: c.save(); fn(c, t-a, t); c.restore()
-        caption(c, s.caps, t); sf.flushAndSubmit() if hasattr(sf, 'flushAndSubmit') else None
+        caption(c, s.caps, t, cuts=[q.t0 for q in s.shots] if s.n > 200 else None); sf.flushAndSubmit() if hasattr(sf, 'flushAndSubmit') else None
         return arr
 import sys as _sys
 _sys.modules.setdefault('stage', _sys.modules[__name__]); _load_sets()
