@@ -123,7 +123,7 @@ def title(txt, ep, dur=2.2):
         e = EASE['back'](min(1, u/.3))*(1-EASE['in'](max(0, min(1, (u-dur+.25)/.25)))); c.translate(W/2, 250); c.scale(e, e); f1, f2 = font(36), font(62); ws = txt.split(); ln = []; 
         if f2.measureText(txt) < 820: ln = [txt]
         else: k = min(range(1, len(ws)), key=lambda k: max(f2.measureText(' '.join(ws[:k])), f2.measureText(' '.join(ws[k:])))); ln = [' '.join(ws[:k]), ' '.join(ws[k:])]
-        hh = 74*len(ln)+80; wd = max(f2.measureText(s) for s in ln)+84; rr(c, -wd/2, -58, wd, hh, 34, (251,80,46), 0); rr(c, -wd/2, -58, wd, hh, 34, (251,80,46), 7); s = f"EPISODE {ep}"; c.drawString(s, -f1.measureText(s)/2, -10, f1, P((255,226,200))); [c.drawString(q, -f2.measureText(q)/2, 58+74*i, f2, P((255,255,255))) for i, q in enumerate(ln)]
+        hh = 74*len(ln)+80; wd = max([f2.measureText(s) for s in ln]+[f1.measureText('THE ELEVATOR  •  EPISODE 10') if ep > 200 else 0])+84; rr(c, -wd/2, -58, wd, hh, 34, (251,80,46), 0); rr(c, -wd/2, -58, wd, hh, 34, (251,80,46), 7); s = f"EPISODE {ep}" if ep < 200 else f"THE ELEVATOR  •  EPISODE {ep % 100}"; c.drawString(s, -f1.measureText(s)/2, -10, f1, P((255,226,200))); [c.drawString(q, -f2.measureText(q)/2, 58+74*i, f2, P((255,255,255))) for i, q in enumerate(ln)]
     return f
 # ── set pieces ──
 def tinyface(c, x, y, r, t, i=0, mood='shock', skin=(246,242,234)):

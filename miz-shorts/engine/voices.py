@@ -87,5 +87,11 @@ VOICES = {
  'girlb':  ({'af_jessica':.6,'af_sky':.4}, 1.08, "Oh my god, I'm literally on my way right now. Like, I'm already in the car. Okay, okay, see you soon! Save me a seat!"),
  'news':   ({'af_bella':.5,'af_nova':.5}, 1.05, "Good evening. Our top story tonight. City officials say there is absolutely no reason to panic. We now go live to our reporter on the scene."),
  'robot':  ({'af_aoede':1.0}, .95, "Welcome. All systems are operating normally. Please state your name and your purpose. Thank you for your cooperation, human."),
+ # The Elevator With Infinite Floors
+ 'lift':   ({'bf_isabella':.65,'bf_emma':.35}, .94, "Welcome to the elevator. Please stand away from the doors. I have been doing this for a very long time, and I am not impressed by any of you. Mind the gap."),
+ 'kid':    ({'af_sky':.5,'af_jessica':.5}, 1.05, "Mommy, look! Look what I found! They are so tiny and so cute! Can I keep them? Please, please, please? I promise I will feed them every day!"),
+ 'oldben': ({'am_fenrir':.35,'bm_george':.45,'am_santa':.2}, .9, "I have been waiting here for a very long time, my friends. You would not believe the things that I have seen. Sit down, and I will tell you everything."),
+ 'zombie': ({'am_onyx':.6,'am_adam':.4}, .85, "Oh. Hello there. It is very nice to meet you. I am just doing my shopping. The line is quite long today. I do not mind waiting."),
  'crowd':  ({'am_echo':.5,'af_nova':.5}, 1.0, "Sorry. We are all so sorry about that. We did not mean to do it. It will never happen again, we promise."),
 }
+VOICES.update(jay=VOICES['main'], ben=VOICES['friend'], zoe=VOICES['girl'], ejay=VOICES['main'], eben=VOICES['friend'], ezoe=VOICES['girl'])

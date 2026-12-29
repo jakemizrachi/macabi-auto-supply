@@ -133,6 +133,34 @@ def hum(dur=.4): return fade(np.sin(TAU*60*T(dur)))
 @fx
 def zap(dur=.5): t = T(dur); return fade(norm(bp(nz(dur, 'zp'), 1200, 9000)*(rng('zz').random(len(t)) > .6)*np.exp(-6*t)+.3*sg.sawtooth(TAU*120*t)*np.exp(-7*t)), .001, .05)
 @fx
+def lift(dur=1.7): return mixl(ding(1.5, 1047)*.8, np.concatenate([np.zeros(int(.22*SR)), ding(1.3, 784)*.7]))
+@fx
+def doors(dur=.8): t = T(dur); u = t/dur; return fade(norm(lp(nz(dur, 'do'), 900)*np.sin(np.pi*u)**.6+.35*np.sin(ph(95+50*u))*np.sin(np.pi*u)+pad(np.concatenate([np.zeros(int((dur-.12)*SR)), .9*thud(.11)]), len(t))[:len(t)]), .02, .04)
+@fx
+def click(dur=.16): t = T(dur); return fade(norm(bp(nz(dur, 'ck'), 1500, 6000)*(np.exp(-160*t)+.7*np.exp(-160*np.maximum(0, t-.07))*(t > .07))+.7*np.sin(TAU*190*t)*np.exp(-50*t)), .001, .02)
+@fx
+def fall(dur=2.): t = T(dur); u = t/dur; return fade(norm(bp(nz(dur, 'fa'), 260, 2600)*(.3+.7*u)+.5*sg.sawtooth(ph(880*2**(-2.6*u)))*.3+.35*np.sin(ph(60+20*np.sin(TAU*7*t)))), .05, .12)
+@fx
+def groan(dur=1.3, f=88, k=0): t = T(dur); u = t/dur; r = rng(('gr', k)); g = f*(1+.25*np.sin(np.pi*u)+.03*np.sin(TAU*r.uniform(4, 7)*t)); s = sg.sawtooth(ph(g))+.4*nz(dur, ('gn', k))*.4; v = bp(s, 260, 760)+.55*bp(s, 800, 1300)*np.sin(np.pi*u); return fade(norm(np.tanh(2.2*norm(v)))*np.sin(np.pi*u)**.7, .08, .15)*.7
+@fx
+def coins(dur=1.1, n=16, k=0): r = rng(('co', k)); x = np.zeros(int((dur+.6)*SR)); [x.__iadd__(pad(np.concatenate([np.zeros(int(r.uniform(0, dur*.8)*SR)), ding(.45, r.uniform(2300, 4600))*r.uniform(.3, 1)]), len(x))[:len(x)]) for _ in range(n)]; return norm(x)*.75
+@fx
+def gild(dur=1.2): t = T(dur); return fade(norm(rev(norm(sum(a*np.sin(TAU*620*m*t)*np.exp(-d*t) for m, a, d in ((1,1,3), (1.52,.7,4), (2.41,.6,5), (3.9,.4,7), (5.3,.3,9))))+.4*bp(nz(dur, 'gi'), 3000, 9000)*np.exp(-9*t), .9, .35)), .001, .2)
+@fx
+def buzz(dur=.5): t = T(dur); return fade(norm(sg.square(TAU*100*t, .3)*(rng('bz').random(len(t)//900+1).repeat(900)[:len(t)] > .35)+.3*bp(nz(dur, 'bu'), 2000, 7000)), .005, .03)*.35
+@fx
+def tape(dur=.8): t = T(dur); u = t/dur; return fade(norm(bp(nz(dur, 'tp'), 900, 5000)*.5+sg.sawtooth(ph(420+900*u+120*np.sin(TAU*19*t)))*.25), .02, .05)*.5
+@fx
+def flutter(dur=.7): t = T(dur); return fade(norm(lp(nz(dur, 'fl'), 1800)*np.maximum(0, np.sin(TAU*13*t))**2), .02, .1)*.7
+@fx
+def coo(dur=.8): t = T(dur); u = t/dur; return fade(norm(np.sin(ph(390+60*np.sin(np.pi*u)+22*np.sin(TAU*24*t)))+.3*np.sin(ph(780+120*np.sin(np.pi*u)+44*np.sin(TAU*24*t))))*np.sin(np.pi*u)**.6, .03, .1)*.6
+@fx
+def squeak(dur=.22): t = T(dur); u = t/dur; return fade(norm(np.sin(ph(1500+700*np.sin(np.pi*u)))+.3*bp(nz(dur, 'sq'), 2000, 6000))*np.sin(np.pi*u), .01, .03)*.4
+@fx
+def stomp(dur=1.6): t = T(dur); return fade(norm(rev(np.sin(ph(34+70*np.exp(-14*t)))*np.exp(-4*t)+.5*lp(nz(dur, 'sm'), 400)*np.exp(-9*t), 1.4, .3)), .001, .3)
+@fx
+def laugh(dur=1.6): t = T(dur); f = 150*(1.2-.3*t/dur); s = sg.sawtooth(ph(f)); g = np.maximum(0, np.sin(TAU*4.6*t))**.7; return fade(norm(rev(np.tanh(2*norm(bp(s, 400, 1200)+.5*bp(s, 1600, 2600)))*g*np.exp(-.7*t), 1.4, .35)), .01, .2)*.7
+@fx
 def gulp(dur=.25): t = T(dur); return fade(norm(np.sin(ph(140+260*np.sin(np.pi*t/dur)**2))*np.sin(np.pi*t/dur)), .01, .03)
 # ───────────── beds ─────────────
 def b_crickets(d):
@@ -231,6 +259,7 @@ def voicefx(x, o):
     if f == 'phone': x = np.tanh(2.6*bp(x, 380, 3300, 3))*.6
     elif f == 'radio': y = np.tanh(2.6*bp(x, 420, 3000, 3))*.6; n = bp(nz(len(x)/SR+.3, 'rad'), 800, 4000)*.02; x = mixl(y, n); b = T(.09); x = np.concatenate([fade(np.sin(TAU*2475*b)*.16), np.zeros(1), x, fade(np.sin(TAU*2525*b)*.12)])
     elif f == 'giant': x = rev(mixl(x, .55*lp(x, 900)), 1.6, .5, dark=2500); x = np.tanh(1.6*x)
+    elif f == 'pa': y = np.tanh(1.7*bp(x, 240, 5200, 2)); x = rev(norm(y, .5)+.0*y, .5, .16, dark=4200)*1.25
     elif f == 'tiny': x = hp(x, 480)*.8
     elif f == 'robot': t = np.arange(len(x))/SR; x = np.tanh(1.8*(.45*x+.75*x*np.sin(TAU*92*t)+.35*np.concatenate([np.zeros(int(.007*SR)), x])[:len(x)]))*.8
     elif f == 'muffle': x = lp(x, 750)*1.5

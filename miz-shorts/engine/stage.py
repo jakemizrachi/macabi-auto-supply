@@ -67,7 +67,7 @@ class Actor:
         s.tr = Tracks(b); s.lines = []; s.pulses = []; s.walks = []; s.seed = random.Random(f'{who}{len(shot.actors)}{shot.t0:.2f}'); s.ph = s.seed.random()*9
         t = shot.t0-1; s.blinks = []
         while t < shot.t0+40: t += s.seed.uniform(1.7, 4.2); s.blinks.append(t); (s.blinks.append(t+.26) if s.seed.random() < .2 else None)
-        s.fxs = []
+        s.fxs = []; s.filt = None
     # — acting verbs (times default to the episode cursor) —
     def do(self, *names, at=0., dur=.28, ease='back', **kw):
         s = self; d = {}
@@ -249,7 +249,9 @@ def paint_shot(shot, t):
         if o.clip:
             if callable(o.clip): c.clipPath(o.clip(t), True)
             else: c.clipRect(skia.Rect.MakeXYWH(*o.clip), skia.ClipOp.kIntersect, True)
+        if o.filt and o.filt(t) is not None: q = skia.Paint(ColorFilter=o.filt(t)); c.saveLayer(None, q)
         rig.draw(c, o.spec, st, t, lag, shadow=o.shadowv if o.shadowv is not None else shot.shadow)
+        if o.filt and o.filt(t) is not None: c.restore()
         for fn in o.fxs: fn(c, t, st, rig.joints(st))
         c.restore()
     c.restore(); sf.flushAndSubmit() if hasattr(sf, 'flushAndSubmit') else None

@@ -219,3 +219,5 @@ L[10] = [
 TITLES = {1:"Every Lie Makes Him Taller", 2:"Every Excuse Makes Him Smaller", 3:"Every Brag Inflates His Head", 4:"Everything He Says Happens Literally",
  5:"Everyone Can See His Thoughts", 6:"Every 'Calm Down' Makes Her Bigger", 7:"Every Snooze Skips Ten Years", 8:"Every Chore He Dodges Makes a Clone",
  9:"The Lie Curse Is Contagious", 10:"The Last Lie"}
+from scripts_elevator import E as _E, ET as _ET
+L.update(_E); TITLES.update(_ET)

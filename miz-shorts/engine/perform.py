@@ -5,7 +5,7 @@ from voices import *; from scripts import L
 import librosa
 OUT = os.environ.get('MIZ_AUDIO', os.path.dirname(os.path.abspath(__file__))+'/../assets/audio')
 norm = lambda s: re.sub(r'[^a-z ]', '', re.sub(r'\[.*?\]', '', s.lower()).replace('-', ' ').replace('—',' ')).split()
-NUM = {'6':'six','3':'three','5':'five','7':'seven','2':'two','10':'ten','40':'forty','50':'fifty','39':'thirtynine','300':'threehundred'}
+NUM = {'6':'six','3':'three','5':'five','7':'seven','2':'two','10':'ten','40':'forty','50':'fifty','39':'thirtynine','300':'threehundred','0':'zero','1976':'nineteenseventysix','700':'sevenhundred','4':'four','11':'eleven','12':'twelve'}
 def key(s):
     s = re.sub(r"\d+", lambda m: NUM.get(m[0], m[0]), s); return ''.join(norm(s)).replace('foot','ft').replace('feet','ft').replace('ok','okay').replace('okayay','okay')
 def sim(a, b):
@@ -72,5 +72,7 @@ if __name__ == '__main__':
                 if r > .97 and live > .16 and k >= 1: break
             sc, w, hyp, r, live, d = best; w = post(w, o); w = w/np.abs(w).max()*.9
             words = o.get('show', txt).split(); al = A(w, words); e = librosa.feature.rms(y=w, frame_length=1200, hop_length=800)[0]
-            sf.write(f+'.wav', w, SR); json.dump(dict(id=i, who=who, text=o.get('show', txt), words=words, chars=al, dur=len(w)/SR, env=(e/e.max()).round(3).tolist(), opts=o), open(f+'.json', 'w'))
+            if o.get('rev'):      # backwards line: mirror the sound, the letters and the caption
+                n = len(words); d = len(w)/SR; w = w[::-1].copy(); e = e[::-1]; al = [(n-1-k, c, d-b, d-a) for k, c, a, b in reversed(al)]; words = [q[::-1] for q in reversed(words)]
+            sf.write(f+'.wav', w, SR); json.dump(dict(id=i, who=who, text=' '.join(words) if o.get('rev') else o.get('show', txt), words=words, chars=al, dur=len(w)/SR, env=(e/e.max()).round(3).tolist(), opts=o), open(f+'.json', 'w'))
             print(f'{ep:02d} {i:4s} {who:8s} sim={r:.2f} live={live:.2f} dur={len(w)/SR:.2f} | {txt} | {hyp}', flush=True)

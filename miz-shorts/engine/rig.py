@@ -30,7 +30,7 @@ BASE = dict(
     lfx=-.36, lfy=0., rfx=.36, rfy=0., ltoe=-1., rtoe=1., lfr=0., rfr=0., # feet
     kd=0.,                              # knee direction: 0 = front view, +-1 = both knees bend that way
     light=.35, lside=1.0, rim=.6, bags=0., sweat=0., tears=0., blush=0.,
-    rot=0., oy=0., ox=0., alpha=1., shadow=1.0, armlen=1.0, headr=1.0, neck=0., anger=0., zipm=0.,
+    rot=0., oy=0., ox=0., alpha=1., shadow=1.0, armlen=1.0, headr=1.0, neck=0., anger=0., zipm=0., red=0.,
 )
 HANDS = dict(mitt=0, open=1, point=2, fist=3, phone=4, thumb=5, spread=6, mug=7, mic=8)
 
@@ -71,6 +71,10 @@ POSES = {
  'desk':   _p(la1=36., la2=-52., ra1=-36., ra2=52., lh=0, rh=0),
  'crouch': _p(la1=34., la2=54., ra1=-34., ra2=-54., lh=0, rh=0, lean=10, hipy=1.1, lfx=-.6, rfx=.6),
  'mic':    _p(la1=24., la2=8., ra1=-34., ra2=-150., lh=0, rh=8, lean=2),
+ 'reachR': _p(la1=-66., la2=-84., ra1=-84., ra2=-96., lh=6, rh=6, lean=7, tilt=8),
+ 'reachL': _p(la1=84., la2=96., ra1=66., ra2=84., lh=6, rh=6, lean=-7, tilt=-8),
+ 'highR':  _p(la1=18., la2=6., ra1=-96., ra2=-150., lh=0, rh=6, lean=3),
+ 'highL':  _p(la1=96., la2=150., ra1=-18., ra2=-6., lh=6, rh=0, lean=-3),
  'fly':    _p(la1=70., la2=100., ra1=-70., ra2=-100., lh=6, rh=6, lean=0),
 }
 FACES = {
@@ -97,6 +101,7 @@ FACES = {
 # ───────────────────────── character specs (model sheet) ─────────────────────────
 # extra looks used by later episodes are set with spec=dict(...) when an actor is added
 WHITE = dict(lit=(246,242,234), dark=(142,140,154), shade_lit=(197,193,198), shade_dark=(112,110,128))
+GREEN = dict(lit=(176,206,132), dark=(96,122,92), shade_lit=(132,164,100), shade_dark=(70,94,72))
 CAST = {
  'main':   dict(hair='sprigL', name='MAIN', **WHITE),
  'friend': dict(hair='sprigR', name='FRIEND', **WHITE),
@@ -113,6 +118,19 @@ CAST = {
  'wizard': dict(hair='none', beard=(222,222,230), hood=(86,62,148), robe=(86,62,148), **WHITE),
  'robot':  dict(hair='none', suit=True, robot=True, lit=(196,226,236), dark=(110,130,150), shade_lit=(140,176,192), shade_dark=(80,96,116)),
  'news':   dict(hair='bob', lashes=True, shirt=(196,48,60), hairc=(232,190,96), **WHITE),
+ # The Elevator With Infinite Floors
+ 'jay':  dict(hair='sprigL', shirt=(222,58,50), **WHITE),
+ 'ben':  dict(hair='sprigR', shirt=(44,120,222), **WHITE),
+ 'zoe':  dict(hair='pony', lashes=True, shirt=(244,190,48), hairc=(70,38,26), **WHITE),
+ 'ejay': dict(hair='sprigL', shirt=(222,58,50), **WHITE),
+ 'eben': dict(hair='sprigR', shirt=(44,120,222), **WHITE),
+ 'ezoe': dict(hair='pony', lashes=True, shirt=(244,190,48), hairc=(70,38,26), **WHITE),
+ 'kid':  dict(hair='comb', shirt=(86,190,120), stripe=(250,250,240), hairc=(150,88,42), **WHITE),
+ 'oldben': dict(hair='sprigR', shirt=(44,120,222), beard=(228,228,234), beardk=.56, wrinkles=True, hairc=(190,190,198), **WHITE),
+ 'zombie': dict(hair='comb', shirt=(110,96,84), tie=(120,40,40), short=True, hairc=(52,46,40), scar=True, **GREEN),
+ 'zombie2': dict(hair='long', lashes=True, dress=(120,78,120), hairc=(66,60,44), scar=True, **GREEN),
+ 'zombie3': dict(hair='spiky', shirt=(70,104,120), scar=True, **GREEN),
+ 'zombie4': dict(hair='bun', glasses=True, wrinkles=True, robe=(120,104,84), hairc=(170,176,160), scar=True, **GREEN),
  'waiter': dict(hair='comb', shirt=(28,28,34), bow=(200,40,50), hairc=(40,28,22), **WHITE),
 }
 
@@ -247,6 +265,7 @@ def _clothes(c, spec, st, J, cl):
     c.drawPath(p, P(d)); c.save(); c.clipPath(p, True)
     c.drawRect(skia.Rect.MakeXYWH((-1.2 if st['lside'] > 0 else .14)*R, -R, 1.06*R, 9*R), P(mix(d, (0,0,20), .28)))
     if spec.get('robe') and not spec.get('hood'): c.drawLine(0, 0, 0, L+1.6*R, P(mix(d, (0,0,0), .4), 1, .05*R)); c.drawLine(-R, 1.35*R, R, 1.35*R, P(mix(d, (255,255,255), .35), 1, .14*R))
+    if spec.get('stripe'): [c.drawLine(-R, q*R, R, q*R, P(shade(spec['stripe'], st), 1, .2*R)) for q in (.45, .95, 1.45, 1.95)]
     if spec.get('sash'): c.drawLine(-.6*R, .1*R, .6*R, L, P(shade((232,186,60), st), 1, .22*R))
     c.restore(); c.drawPath(p, P(INK, 1, .07*R))
     if spec.get('tie'):
@@ -329,6 +348,14 @@ def head(c, spec, st, J, lag=0., t=0.):
         x0 = (st['yaw']*.27-.34)*R; x1 = x0+.68*R*st['zipm']; y = .52*R; c.drawLine(x0, y, x0+.68*R, y, P(INK, 1, .05*R)); c.drawLine(x0, y, x1, y, P((180,184,196), 1, .13*R))
         for i in range(int(9*st['zipm'])+1): c.drawLine(x0+i*.075*R, y-.06*R, x0+i*.075*R, y+.06*R, P(INK, 1, .028*R))
         z = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x1-.06*R, y-.09*R, .16*R, .30*R), .05*R, .05*R); c.drawRRect(z, P((255,206,80))); c.drawRRect(z, P(INK, 1, .04*R))
+    if spec.get('scar'):
+        q = -st['yaw']*.2; c.drawLine((q-.62)*R, -.62*R, (q-.30)*R, -.74*R, P((86,60,60), 1, .05*R)); [c.drawLine((q-.62+.1*i)*R, (-.70-.035*i)*R, (q-.58+.1*i)*R, (-.56-.035*i)*R, P((86,60,60), 1, .035*R)) for i in range(4)]
+    if spec.get('cap'):
+        q = shade(spec['cap'], st); d = 1 if st['yaw'] >= 0 else -1; p = skia.Path(); p.moveTo(-.95*R, -.62*R); p.cubicTo(-1.2*R, -1.35*R, 1.2*R, -1.35*R, .95*R, -.62*R); p.quadTo(0, -.80*R, -.95*R, -.62*R); p.close(); c.drawPath(p, P(q)); c.drawPath(p, P(INK, 1, .07*R)); p = skia.Path(); p.moveTo(-.2*d*R, -.72*R); p.quadTo(.9*d*R, -.78*R, 1.3*d*R, -.46*R); p.quadTo(.6*d*R, -.56*R, -.2*d*R, -.60*R); p.close(); c.drawPath(p, P((24,26,40))); c.drawPath(p, P(INK, 1, .05*R)); _star(c, .1*d*R, -.95*R, .2*R, (255,214,92))
+    if spec.get('shades'):
+        E_ = _eyes_geo(st); [c.drawRRect(skia.RRect.MakeRectXY(skia.Rect.MakeLTRB((E_[n][0]-.33)*R, (E_[n][1]-.24)*R, (E_[n][0]+.33)*R, (E_[n][1]+.28)*R), .12*R, .16*R), P((24,20,40))) for n in 'lr']; c.drawLine(-.8*R, -.14*R, .8*R, -.14*R, P(INK, 1, .09*R)); [c.drawLine((E_[n][0]-.2)*R, (E_[n][1]-.08)*R, (E_[n][0]-.05)*R, (E_[n][1]-.16)*R, P((255,255,255), .8, .05*R)) for n in 'lr']
+    if spec.get('tiara'):
+        k = [(-.62,-.72), (-.66,-1.22), (-.32,-1.02), (0,-1.44), (.32,-1.02), (.66,-1.22), (.62,-.72)]; p = skia.Path(); p.moveTo(k[0][0]*R, k[0][1]*R); [p.lineTo(a*R, b*R) for a, b in k[1:]]; p.quadTo(0, -.98*R, k[0][0]*R, k[0][1]*R); p.close(); c.drawPath(p, P((255,206,72))); c.drawPath(p, P(INK, 1, .06*R)); [(c.drawCircle(a*R, b*R, .09*R, P(q)), c.drawCircle(a*R, b*R, .09*R, P(INK, 1, .035*R))) for (a, b), q in zip(((0,-1.12), (-.42,-1.0), (.42,-1.0)), ((255,90,150), (110,200,255), (110,200,255)))]
     if spec.get('hood'): _hat(c, spec, st, R)
     if spec.get('glasses'): _glasses(c, st, R)
     if spec.get('stache'):
@@ -343,10 +370,10 @@ def head(c, spec, st, J, lag=0., t=0.):
     c.restore()
 
 def _beard(c, spec, st, R):
+    k = spec.get('beardk', 1.); c.save(); c.translate(0, .3*R*(1-k)); c.scale(1, k)
     b = shade(spec['beard'], st); y = st['yaw']; p = skia.Path(); p.moveTo(-.92*R, .22*R)
     p.cubicTo(-.8*R, 1.2*R, -.45*R, 1.9*R, (.1*y)*R, 2.35*R); p.cubicTo(.45*R, 1.9*R, .8*R, 1.2*R, .92*R, .22*R); p.cubicTo(.6*R, .55*R, .45*R, .30*R, (.3*y)*R, .30*R); p.cubicTo(-.45*R, .30*R, -.6*R, .55*R, -.92*R, .22*R); p.close()
-    c.drawPath(p, P(b)); c.drawPath(p, P(INK, 1, .07*R)); _mouth(c, st, R, .62)
-    for k in (-.3, 0, .3): c.drawLine(k*R, 1.15*R, k*.5*R, 1.75*R, P(INK, .5, .035*R))
+    c.drawPath(p, P(b)); c.drawPath(p, P(INK, 1, .07*R)); [c.drawLine(q*R, 1.15*R, q*.5*R, 1.75*R, P(INK, .5, .035*R)) for q in (-.3, 0, .3)]; c.restore(); _mouth(c, st, R, .62 if k > .9 else .56)
 def _hat(c, spec, st, R):
     d = shade(spec['hood'], st); p = skia.Path(); p.moveTo(-1.25*R, -.55*R); p.quadTo(0, -1.05*R, 1.25*R, -.55*R); p.quadTo(.8*R, -.75*R, .62*R, -1.0*R); p.cubicTo(.4*R, -1.8*R, .3*R, -2.2*R, .7*R, -2.6*R); p.cubicTo(-.1*R, -2.5*R, -.5*R, -1.7*R, -.65*R, -1.0*R); p.quadTo(-.8*R, -.75*R, -1.25*R, -.55*R); p.close()
     c.drawPath(p, P(d)); c.drawPath(p, P(INK, 1, .08*R))
@@ -391,7 +418,7 @@ def _face(c, spec, st, R, base, sh, t):
         top = y-ry + 2*ry*lid; bot = y+ry - 2*ry*low*.9
         pyy = y+st['py']*ryi
         if lid > .1 or low > .1: pyy = min(max(pyy, top+ph*.45), max(top+ph*.45, bot-ph*.35))
-        c.drawOval(skia.Rect.MakeLTRB(x+st['px']*rxi-pr, pyy-ph, x+st['px']*rxi+pr, pyy+ph), P((8,8,10)))
+        c.drawOval(skia.Rect.MakeLTRB(x+st['px']*rxi-pr, pyy-ph, x+st['px']*rxi+pr, pyy+ph), P(mix((8,8,10), (255,34,24), st['red'])))
         if st['pup'] > 1.2: c.drawCircle(x+st['px']*rxi+pr*.3, pyy-ph*.4, pr*.32, P((255,255,255)))
         if lid > .02:
             sl = st['lida']*ry*1.1*(-s); q = skia.Path(); q.moveTo(x-rx*1.2, y-ry*1.6); q.lineTo(x+rx*1.2, y-ry*1.6); q.lineTo(x+rx*1.2, top+sl); q.lineTo(x-rx*1.2, top-sl); q.close(); c.drawPath(q, P(lidc))
