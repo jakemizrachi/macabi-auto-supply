@@ -259,3 +259,15 @@ def mixdown(ep, out):
     m = V[None]*1.05+X*(1-.25*(1-duck))+M*duck+B; m = np.tanh(m*.95)
     sf.write(out+'.raw.wav', m.T, SR)
     subprocess.run(['ffmpeg','-v','error','-y','-i',out+'.raw.wav','-af','loudnorm=I=-14:TP=-1.5:LRA=11','-ar','48000',out], check=True); os.remove(out+'.raw.wav')
+    return master(out)
+
+def master(wav, ceil=-1.0):
+    """AAC can overshoot the limiter by a few dB on hard transients: encode, measure the true peak of the *decoded* file, tighten the limiter until it stays under `ceil`."""
+    aac = wav[:-4]+'.m4a'; lim = -1.5
+    for _ in range(8):
+        subprocess.run(['ffmpeg','-v','error','-y','-i',wav,'-af',f'aresample=192000,alimiter=limit={10**(lim/20):.4f}:level=0:attack=2:release=40,aresample=48000','-c:a','aac','-b:a','256k',aac], check=True)
+        r = subprocess.run(['ffmpeg','-hide_banner','-i',aac,'-af','ebur128=peak=true','-f','null','-'], capture_output=True, text=True).stderr; r = r[r.rindex('Summary'):]
+        tp = float(r[r.index('Peak:')+5:].split()[0]); print(f'master: limiter {lim:.1f} dB -> encoded true peak {tp:.1f} dBFS', flush=True)
+        if tp <= ceil: break
+        lim -= max(.4, min(1.5, (tp-ceil)*.6))
+    return aac

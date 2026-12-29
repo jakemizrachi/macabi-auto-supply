@@ -158,6 +158,8 @@ class Tall:
         img = np.zeros((tot, W, 3), np.float32); dep = np.zeros((tot//4, W//4), np.float32)
         for i, p in enumerate(ps):
             a = cv2.resize(p.img, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32); a = nomoon(a, names[i]) if i < n-1 else a; y0 = tot-H-i*(H-f); d = cv2.resize(p.depth, (W//4, H//4))
+            if i and names[i] == 'sky_day':      # its rooftops would ghost through the seam: continue the clean sky downward instead
+                r0 = 1690; sky = cv2.GaussianBlur(a[r0-30:r0].mean(0)[None], (301, 1), 0); k_ = np.clip((np.arange(H)-r0+30)/60, 0, 1)[:, None, None]; a = a*(1-k_)+sky*k_; d = d.copy(); d[r0//4-8:] = d[r0//4-9:r0//4-8].min()
             m = np.ones(H, np.float32)
             if i: m[-f:] = .5+.5*np.cos(np.linspace(0, np.pi, f))
             img[y0:y0+H] = img[y0:y0+H]*(1-m[:, None, None])+a*m[:, None, None]; m4 = m[::4]; q = y0//4; h4 = min(H//4, dep.shape[0]-q); dep[q:q+h4] = dep[q:q+h4]*(1-m4[:h4, None])+d[:h4]*m4[:h4, None]

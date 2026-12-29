@@ -26,7 +26,7 @@ if __name__ == '__main__':
             if j.poll() is not None: assert j.returncode == 0, 'worker failed'; jobs.remove(j)
         time.sleep(.1)
     print('frames', fb-fa, f'{time.time()-t0:.0f}s', flush=True)
-    import audio; wav = f'{A.out}/ep{A.ep:02d}.wav'; audio.mixdown(ep, wav)
+    import audio; wav = f'{A.out}/ep{A.ep:02d}.wav'; wav = audio.mixdown(ep, wav)
     lst = f'{A.out}/.list{A.ep:02d}.txt'; open(lst, 'w').write(''.join(f"file '{os.path.abspath(p)}'\n" for p in parts)); name = A.name or f'ep{A.ep:02d}'
-    subprocess.run([FF,'-v','error','-y','-f','concat','-safe','0','-i',lst,'-ss',str(A.a),'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','aac','-b:a','256k','-t',f'{(fb-fa)/30:.4f}','-movflags','+faststart',f'{A.out}/{name}.mp4'], check=True)
+    subprocess.run([FF,'-v','error','-y','-f','concat','-safe','0','-i',lst,'-ss',str(A.a),'-i',wav,'-map','0:v','-map','1:a','-c:v','copy','-c:a','copy','-t',f'{(fb-fa)/30:.4f}','-movflags','+faststart',f'{A.out}/{name}.mp4'], check=True)
     [os.remove(p) for p in parts+[lst]]; print('wrote', f'{A.out}/{name}.mp4', flush=True)
