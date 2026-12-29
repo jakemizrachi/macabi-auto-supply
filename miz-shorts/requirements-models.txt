@@ -1,0 +1,9 @@
+onnxruntime
+openvino
+openvino-genai
+faster-whisper
+transformers
+librosa
+phonemizer-fork
+espeakng-loader
+Pillow
