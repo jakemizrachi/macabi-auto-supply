@@ -185,7 +185,7 @@ def freeze(fn, _d=0):
 
 class Shot:
     def __init__(s, ep, bg, t0, cam, light):
-        s.ep = ep; s.bg = bg; s.t0 = t0; s.t1 = None; s.actors = []; s.props = []; s.shakes = []; s.pips = []; s.par = 1.; s.dof = 0
+        s.ep = ep; s.bg = bg; s.t0 = t0; s.t1 = None; s.actors = []; s.props = []; s.shakes = []; s.pips = []; s.par = 1.; s.dof = 0; s.macro = None
         name = bg if isinstance(bg, str) else (bg[0] if bg else None); s.cfg = SET.get(name, {}); s.lightdef = dict(s.cfg.get('light', {})); s.lightdef.update(light or {}); s.shadow = s.cfg.get('shadow', (.5, -.2, .4))
         c = dict(x=540., y=960., z=1.05, rot=0., dark=0.); c.update(cam or {}); s.cam = Tracks(c); s.follow = None; s.seed = random.Random(t0); s.par = s.cfg.get('par', 1.)
     def add(self, who, *over, **kw): a = Actor(self, who, over, kw); self.actors.append(a); return a
@@ -209,7 +209,10 @@ class Shot:
 _gx, _gy = np.meshgrid((np.arange(W//4)*4+2).astype(np.float32), (np.arange(H//4)*4+2).astype(np.float32))
 def paint_bg(shot, t, c, cprev):
     if shot.bg is None: return np.zeros((H, W, 4), np.uint8)+np.array([18, 12, 10, 255], np.uint8)
-    p = plate(shot.bg); p.twinkle(t); z = c['z']; X = c['x']; Y = c['y']; a = D(c['rot']); ca, sa = math.cos(a), math.sin(a)
+    p = plate(shot.bg); p.twinkle(t); z = c['z']; X = c['x']; Y = c['y'];
+    if shot.macro: k, bx, by = shot.macro; z = z*k; X = bx+(X-540)/k; Y = by+(Y-960)/k      # tiny-character shots: camera pressed right up to the set
+    elif not str(shot.bg if isinstance(shot.bg, str) else shot.bg[0]).startswith(('facade', 'bedroom')): hw = min(W/2, W/2/z*1.03); X = min(max(X, hw), W-hw)      # never pan past the painted edge (sets with props glued to them are exempt)
+    a = D(c['rot']); ca, sa = math.cos(a), math.sin(a)
     u = (_gx-W/2); v = (_gy-H/2); u, v = u*ca+v*sa, -u*sa+v*ca
     wx = X+u/z; wy = Y+v/z
     def smp(m, x, y): return cv2.remap(m, (x/W*m.shape[1]).astype(np.float32)-.5, ((y-p.top)/(p.h-p.top)*m.shape[0]).astype(np.float32)-.5, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)

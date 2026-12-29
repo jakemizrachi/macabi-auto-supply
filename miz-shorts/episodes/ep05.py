@@ -3,7 +3,7 @@ G = 1345
 def money(c, u, t):
     for i in range(7): x = -150+i*50; y = ((t*90+i*61) % 260)-140; c.save(); c.translate(x, y); c.rotate(14*math.sin(t*3+i)); rr(c, -46, -24, 92, 48, 6, (134,200,130), 5); text(c, '$', 0, 15, 44, (30,90,40)); c.restore()
     text(c, 'MONEY', 0, 26, 88, (24,24,34), 1, 16, (255,255,255))
-def nap(c, u, t): st = rig.state('idle', 'neutral', x=-120, y=52, s=.46, rot=-90, blink=1, smile=.5, yaw=.3, light=1, rim=0); rr(c, -150, 30, 300, 26, 8, (168,104,58), 6); st.update(x=150, y=22); rig.draw(c, rig.CAST['main'], st, t); [text(c, 'Z', -70+i*46, -34-i*26+6*math.sin(t*3+i), 44+i*16, (80,110,190)) for i in range(3)]
+def nap(c, u, t): st = rig.state('idle', 'neutral', x=-120, y=52, s=.46, rot=-90, blink=1, smile=.5, yaw=.3, light=1, rim=0); rr(c, -150, 30, 300, 26, 8, (168,104,58), 6); st.update(x=128, y=122); rig.draw(c, rig.CAST['main'], st, t); [text(c, 'Z', -70+i*46, -34-i*26+6*math.sin(t*3+i), 44+i*16, (80,110,190)) for i in range(3)]
 def fishtie(c, u, t): c.save(); c.rotate(8*math.sin(t*4)); c.translate(0, -26); p = skia.Path(); p.moveTo(0, -56); p.cubicTo(54, -30, 54, 40, 0, 70); p.cubicTo(-54, 40, -54, -30, 0, -56); ink(c, p, (214,56,62), 7); ink(c, poly([(0,-52), (-32,-92), (32,-92)]), (214,56,62), 7); c.drawCircle(-14, 26, 13, P((255,255,255))); c.drawCircle(-14, 26, 6, P(INK)); c.restore(); text(c, "IS THAT A FISH?", 0, 92, 42, (24,24,34))
 def heart(c, x, y, s, f=(236,70,96)): c.save(); c.translate(x, y); c.scale(s, s); p = skia.Path(); p.moveTo(0, 34); p.cubicTo(-70, -10, -40, -62, 0, -28); p.cubicTo(40, -62, 70, -10, 0, 34); ink(c, p, f, 6); c.restore()
 def wedding(c, u, t):
@@ -15,7 +15,7 @@ def build():
     e = Episode(5, "Everyone Can See His Thoughts"); e.bed('room', -34); e.play('sneak', -21, seed=21); opener(e, e.title)
     MX, BX = 760, 300; DY = 1130
     def room(z=1.08, x=540, y=960, mp=('desk', 'neutral'), bp=('desk', 'neutral'), bub=None):
-        s = e.shot('interview', cam(z, x, y)); b = s.add('boss', *bp, x=BX, y=G+30, yaw=1.); m = s.add('main', *mp, x=MX, y=G+30, yaw=-1.); s.prop(lambda c, t: (desk(c, 530, DY+30, 420, 230), laptop(c, 470, DY+30, .8)), 1); return s, b, m
+        s = e.shot('interview', cam(z, x, y)); b = s.add('boss', *bp, x=BX, y=G+30, yaw=1.); m = s.add('main', *mp, x=MX, y=G+30, yaw=-1.); return s, b, m
     def pop(s, dur, draw, x=770, y=420, w=470, h=330, tx=MX, ty=600, at=0.): s.prop(bubble(e.t+at, dur, x, y, w, h, tx, ty, draw), 3); e.sfx('pop', at=at, gain=-1, f=520); e.sfx('ding', at=at+.05, gain=-15)
     s, b, m = room(1.2); s.move(dur=2.6, z=1.08); b.do('talk2', at=.4); e.wait(.35); e.say('b1', b, gap=.1); m.do('talk1', 'confident', at=0); e.say('m1', m, gap=.0, adv=False); T = e.t; pop(s, 4.6, money, at=.9); b.do('confused', at=1.3, py=-.6); e.wait(3.0); b.do('suspicious', at=0, py=-.5); e.hush(); e.wait(.55); e.play('sneak', -21, seed=22); b.do('chin', at=0); e.say('b2', b, gap=.1)
     s, b, m = room(1.12, 620, 900); s.move(dur=3, z=1.24); m.do('hips', 'confident', at=0); e.say('m2', m, gap=.0, adv=False); pop(s, 4.4, nap, at=.95, w=500); b.do('deadpan', at=1.4, py=-.6); e.wait(2.3); b.do('cross', at=0); e.say('b3', b, gap=.35); m.do('confused', at=-.2, yaw=-1); e.say('m3', m, gap=.1); m.do('shock', 'panic', at=0, py=-.9, yaw=-.1, px=0); s.shake(12); e.sfx('scratch', gain=-6); e.hush(); e.wait(.85)
