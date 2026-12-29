@@ -164,6 +164,7 @@ def brawl(x, y, t0, dur, s=1.):
         k = min(1, u/.15)*min(1, (dur-u)/.12); r = random.Random(5)
         for lay in (1, 0):
             for i in range(16): a = i/16*math.tau+t*3.2*(1 if i % 2 else -1); R = (170+46*math.sin(t*11+i*2))*s*k; c.drawCircle(x+math.cos(a)*R*1.35, y+math.sin(a)*R, (100+18*math.sin(t*17+i))*s*k+lay*7, P(INK if lay else (232,226,216)))
+        c.drawOval(skia.Rect.MakeLTRB(x-215*s*k, y-160*s*k, x+215*s*k, y+160*s*k), P((232,226,216)))
         for i in range(7): a = i*.9+int(t*9)*1.7; R = 330*s*k; X, Y = x+math.cos(a)*R*1.25, y+math.sin(a)*R; c.drawLine(x+math.cos(a)*200*s*k, y+math.sin(a)*150*s*k, X, Y, P(INK, 1, 17*s)); c.drawCircle(X, Y, 25*s*k, P(INK))
         for i in range(4): a = t*7+i*1.6; X, Y = x+math.cos(a)*400*s*k, y+math.sin(a*1.3)*300*s*k; rig._star(c, X, Y, 42*s*k, INK); rig._star(c, X, Y, 32*s*k, ((255,214,60),(255,110,90),(120,210,255),(255,160,220))[i])
     return f
