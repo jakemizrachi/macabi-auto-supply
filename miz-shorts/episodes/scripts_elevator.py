@@ -24,6 +24,7 @@ E[201] = [
  ('l6','lift',"Floor seven hundred. Groceries.", PA),
  ('b5','ben',"Oh, groceries! I love groceries!"),
  ('b6','ben',"I don't love groceries."),
+ ('o1','oldben',"They're finally here."),
 ]
 E[202] = [
  ('b1','ben',"ZOMBIES! Close the door! Close the door!", dict(say="Zombies! Close the door! Close the door!")),
@@ -43,6 +44,7 @@ E[202] = [
  ('b5','ben',"RUN!", dict(say="Run!")),
  ('b6','ben',"We made it."),
  ('zb1','zombie',"Nice key.", dict(pitch=-3)),
+ ('zb2','zombie',"He left it there for you, Jay.", dict(pitch=-3)),
  ('b7','ben',"AAAAAH!", dict(say="Aaaah! Aaaaah!", nocap=True)),
 ]
 E[203] = [
@@ -88,6 +90,7 @@ E[204] = [
  ('l1','lift',"No comment.", PA),
  ('r1','guyblue',"Hello there!", dict(rev=True)),
  ('j5','jay',"What?"),
+ ('l2','lift',"Have fun. One of you won't make it back.", PA),
 ]
 E[205] = [
  ('z1','zoe',"Everyone is moving backwards."),
@@ -200,6 +203,8 @@ E[210] = [
  ('j5','jay',"DON'T PRESS IT!", dict(say="Don't press it!")),
  ('k3','kid',"So I press it?", GI),
  ('l3','lift',"Oh. You pressed it.", PA),
+ ('b5','ben',"Guys? Who is that?"),
+ ('l4','lift',"The one who pressed play.", PA),
 ]
 ET = {201:"Never Press Floor 0", 202:"The Floor of Zombies", 203:"The Floor of Money", 204:"The Floor of Giants", 205:"The Backwards World",
  206:"The Floor of Evil Twins", 207:"The Floor of Nightmares", 208:"The Missing Friend", 209:"The Creator", 210:"We're Finally Home"}

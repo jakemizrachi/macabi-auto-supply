@@ -27,4 +27,8 @@ def build():
     for i, q in enumerate(H): d = 1 if q.tr.base['x'] < 540 else -1; q.do('reachR' if d > 0 else 'reachL', at=.15+.3*i, dur=.45, yaw=d, mo=.4, tilt=8*d)
     [q.do('terror', at=.5+.1*i, dur=.12) for i, q in enumerate(A)]; s.move(at=.5, dur=1.4, z=1.32, y=1010); e.wait(1.75)
     s = e.shot('market', cam(2.0, 540, 890)); k = Cab(e, s, 540, 1300, .74, open=1); A = trio(s, (400, 540, 680), 1290, z=-2, sc=.70, faces=('cringe', 'deadpan', 'cringe'), yaw=(1, 0, -1)); A[1].do('deadpan', at=0, px=0, py=0); e.wait(.3); e.say('b6', A[1], gap=.12)
-    return black(e, s, hit=('bonk', 'groan'))
+    # somebody is watching
+    e.hush(); s = e.shot('security', cam(1.02, 540, 930)); e.sfx('tape', gain=-8, dur=.35); e.bed('wind', -20, dur=6); e.overlay(darkroom(.12), dur=6); e.overlay(static(.18), dur=.18)
+    b0 = Shot(e, 'market', e.t, cam(1.25, 540, 1000), None); Cab(e, b0, 540, 1300, .74, open=1); T3 = trio(b0, (400, 540, 680), 1290, z=-2, sc=.70, faces=('terror', 'terror', 'terror'), poses=('panic', 'panic', 'panic'), yaw=(.3, 0, -.3))
+    s.prop(lambda c, t: crt(c, 130, 380, 820, 720, sub(b0, 130, 380, 820, 720), t), -1); o = s.add('oldben', 'idle', 'neutral', x=540, y=1690, s=1.25, yaw=0, px=0, light=0., z=1); o.filt = lambda t: skia.ColorFilters.Blend(skia.Color(8, 8, 16), skia.BlendMode.kSrcIn); s.move(dur=3, z=1.2, y=900); e.wait(.7); e.say('o1', None, gap=.45)
+    return black(e, s, hit=('stomp', 'boom'))

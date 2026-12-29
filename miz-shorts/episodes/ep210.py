@@ -32,4 +32,9 @@ def build():
     s = e.shot('rooftop_day', cam(1.6, 540, 850)); j = s.add('jay', 'panic', 'terror', x=540, y=G, yaw=0, px=0, py=-.6); s.punch(.14); e.say('j5', j, gap=.2)
     s = e.shot('brass', cam(1.12, 540, 1000)); LD = stage.Line(210, 'k3').dur; tp = e.t+LD+.75; s.prop(panel(tp), 1); s.prop(finger(e, 540, 1190, tp, s=1.5, wiggle=1.), 2); s.move(dur=LD+.7, z=1.45, y=1130); e.say('k3', None, at=.05, gap=.0); e.hush(); [e.sfx('tick', at=x, gain=-4) for x in (.1, .4)]; e.to(tp); e.sfx('click', gain=5); e.wait(.16)
     # loop
-    e.over.append((e.t, 1e9, lambda c, u, t: c.clear(skia.Color(0,0,0)))); e.sfx('boom', gain=-1); e.sfx('bonk', gain=-2); e.beds = [[a, n, g_, (min(d, e.t-a) if d else e.t-a)] for a, n, g_, d in e.beds]; e.wait(.75); L.say('l3', gap=.5); return e.fin()
+    e.over.append((e.t, 1e9, lambda c, u, t: c.clear(skia.Color(0,0,0)))); e.sfx('boom', gain=-1); e.sfx('bonk', gain=-2); e.beds = [[a, n, g_, (min(d, e.t-a) if d else e.t-a)] for a, n, g_, d in e.beds]; e.wait(.75); L.say('l3', gap=.9)
+    # back where it started, and somebody is watching
+    a0, _, fn = e.over[-1]; e.over[-1] = (a0, e.t, fn); L.set('0', at=-.5); e.sfx('ding', gain=-5); e.bed('room', -27, dur=9)
+    s = ride(e, cam(1.12, 540, 1050)); j, b, z = trio(s, (250, 540, 830), R_, faces=('confused', 'worried', 'annoyed'), yaw=(1, .5, -1)); e.wait(.45); [a.do(at=.3*i, yaw=0, px=0, py=0, dur=.25) for i, a in enumerate((b, z, j))]; [a.do('suspicious', at=.35+.3*i) for i, a in enumerate((b, z, j))]; e.wait(1.05); s.move(dur=1.3, z=1.62, y=960); [a.do(at=.1, dur=.8, x=x, y=R_+60, s=1.1) for a, x in ((j, 300), (b, 540), (z, 790))]; e.wait(.35); e.say('b5', b, gap=.3)
+    s = ledshot(e, 'l4', 2.4, gap=.1); L.set('YOU', at=-.45); e.sfx('ding', at=-.45, gain=-6, f=523); e.wait(.45)
+    return black(e, s, hit=('click', 'boom'))
