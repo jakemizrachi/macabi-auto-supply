@@ -1,6 +1,8 @@
-# Miz Shorts: "Every Lie Makes Him Taller", season 1
+# Miz Shorts
 
-Ten vertical stickman comedies (1080×1920, 30 fps, H.264/AAC) drawn by a small animation engine. Everything here is editable, and every frame is reproducible.
+Two ten-episode seasons of vertical stickman comedies (1080×1920, 30 fps, H.264/AAC) drawn by a small animation engine. Everything here is editable, and every frame is reproducible.
+
+## Season 1: Every Lie Makes Him Taller
 
 | # | File | Episode |
 |---|---|---|
@@ -14,6 +16,23 @@ Ten vertical stickman comedies (1080×1920, 30 fps, H.264/AAC) drawn by a small 
 | 8 | `EP08_Every_Chore_He_Dodges_Makes_a_Clone.mp4` | Every Chore He Dodges Makes a Clone |
 | 9 | `EP09_The_Lie_Curse_Is_Contagious.mp4` | The Lie Curse Is Contagious |
 | 10 | `EP10_The_Last_Lie.mp4` | The Last Lie |
+
+## Season 2: The Elevator With Infinite Floors
+
+Episodes are numbered 201 to 210 in the code (`episodes/ep201.py` is episode 1). Dialogue is in `episodes/scripts_elevator.py`; the elevator, doors, talking floor display, key, gold effect, security-camera look and crowds are in `engine/lift.py`.
+
+| # | Code | File |
+|---|---|---|
+| 1 | 201 | `ELEVATOR_EP01_Never_Press_Floor_0.mp4` |
+| 2 | 202 | `ELEVATOR_EP02_The_Floor_of_Zombies.mp4` |
+| 3 | 203 | `ELEVATOR_EP03_The_Floor_of_Money.mp4` |
+| 4 | 204 | `ELEVATOR_EP04_The_Floor_of_Giants.mp4` |
+| 5 | 205 | `ELEVATOR_EP05_The_Backwards_World.mp4` |
+| 6 | 206 | `ELEVATOR_EP06_The_Floor_of_Evil_Twins.mp4` |
+| 7 | 207 | `ELEVATOR_EP07_The_Floor_of_Nightmares.mp4` |
+| 8 | 208 | `ELEVATOR_EP08_The_Missing_Friend.mp4` |
+| 9 | 209 | `ELEVATOR_EP09_The_Creator.mp4` |
+| 10 | 210 | `ELEVATOR_EP10_Were_Finally_Home.mp4` |
 
 The finished MP4s are not stored in git (too large). Render them with the commands below.
 
